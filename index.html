@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zone Wrath - Группировки</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        /* Подключение пользовательского шрифта */
+        @font-face {
+            font-family: 'Graffiti1ctt';
+            src: url('graffiti1ctt_regular.ttf') format('truetype');
+        }
+
+        body {
+            font-family: 'Graffiti1ctt', cursive, sans-serif;
+            background-image: url('https://c.tenor.com/Da1i-mCZpQ8AAAAC/tenor.gif');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            color: #f3f4f6;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* Мутный фильтр для фона */
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(15, 15, 15, 0.75);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: -1;
+        }
+
+        /* Эффект дыма */
+        .smoke-text {
+            color: transparent;
+            text-shadow: 0 0 25px rgba(200, 200, 200, 0.8);
+            transform: scale(1.05) translateY(10px);
+            opacity: 0;
+            transition: color 1.5s ease-out, text-shadow 1.5s ease-out, transform 1.5s ease-out, opacity 1s ease-out;
+            will-change: opacity, text-shadow, transform;
+        }
+
+        .smoke-text.visible {
+            color: #f3f4f6;
+            text-shadow: 0 0 0px rgba(200, 200, 200, 0);
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        /* Стили карточек фракций */
+        .faction-card {
+            background: linear-gradient(145deg, rgba(20, 20, 20, 0.9), rgba(10, 10, 10, 0.95));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .faction-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(200, 200, 200, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Эффект свечения для иконок-патчей */
+        .patch-icon {
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.6), 0 0 15px rgba(0,0,0,0.4);
+            background-color: rgba(30, 30, 30, 0.8);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="bg-overlay"></div>
+
+    <main class="max-w-5xl mx-auto px-6 py-20 sm:py-28">
+        
+        <h1 class="smoke-text text-4xl sm:text-6xl font-bold text-center text-red-600 mb-16 tracking-widest uppercase text-shadow-md">
+            Действующие Группировки
+        </h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            <div class="faction-card smoke-text p-6 rounded-xl flex items-start space-x-6">
+                <div class="flex-shrink-0 w-20 h-20 rounded-full border-2 border-yellow-500 flex items-center justify-center patch-icon">
+                    <i class="fa-solid fa-compass text-3xl text-yellow-500"></i>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-yellow-500 mb-2">Одиночки</h3>
+                    <p class="text-gray-300 text-base leading-relaxed">
+                        Вольные сталкеры, исследователи и авантюристы. Не имеют единого лидера или строгой идеологии. Объединены лишь желанием выжить, найти артефакты и заработать, опираясь на негласный сталкерский кодекс.
+                    </p>
+                </div>
+            </div>
+
+            <div class="faction-card smoke-text p-6 rounded-xl flex items-start space-x-6">
+                <div class="flex-shrink-0 w-20 h-20 rounded-full border-2 border-purple-600 flex items-center justify-center patch-icon">
+                    <i class="fa-solid fa-mask text-3xl text-purple-600"></i>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-purple-600 mb-2">Бандиты</h3>
+                    <p class="text-gray-300 text-base leading-relaxed">
+                        Криминальный элемент Зоны. Мародёры, рэкетиры и беглые уголовники. Живут по понятиям, занимаются грабежом вольных сталкеров и контролем теневых путей сбыта хабара.
+                    </p>
+                </div>
+            </div>
+
+            <div class="faction-card smoke-text p-6 rounded-xl flex items-start space-x-6">
+                <div class="flex-shrink-0 w-20 h-20 rounded-full border-2 border-blue-400 flex items-center justify-center patch-icon">
+                    <i class="fa-solid fa-atom text-3xl text-blue-400"></i>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-blue-400 mb-2">НИИЧАЗ</h3>
+                    <p class="text-gray-300 text-base leading-relaxed">
+                        Научно-исследовательский институт Чернобыльской аномальной зоны. Официальная государственная структура, занимающаяся легальным изучением аномалий, мутантов и природы возникновения Зоны.
+                    </p>
+                </div>
+            </div>
+
+            <div class="faction-card smoke-text p-6 rounded-xl flex items-start space-x-6">
+                <div class="flex-shrink-0 w-20 h-20 rounded-full border-2 border-green-500 flex items-center justify-center patch-icon">
+                    <i class="fa-solid fa-hand-peace text-3xl text-green-500"></i>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-green-500 mb-2">Остатки Свободы</h3>
+                    <p class="text-gray-300 text-base leading-relaxed">
+                        Выжившие ветераны некогда могущественной анархической группировки. Продолжают верить в то, что Зона — это чудо, которое нужно изучать и сосуществовать с ним, а не пытаться уничтожить.
+                    </p>
+                </div>
+            </div>
+
+            <div class="faction-card smoke-text p-6 rounded-xl flex items-start space-x-6">
+                <div class="flex-shrink-0 w-20 h-20 rounded-full border-2 border-red-500 flex items-center justify-center patch-icon">
+                    <i class="fa-solid fa-shield-halved text-3xl text-red-500"></i>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-red-500 mb-2">Долг</h3>
+                    <p class="text-gray-300 text-base leading-relaxed">
+                        Военизированная группировка с жесткой дисциплиной. Считают Зону язвой на теле планеты. Их главная цель — уничтожение мутантов, аномалий и полная защита Большой Земли от заразы.
+                    </p>
+                </div>
+            </div>
+
+            <div class="faction-card smoke-text p-6 rounded-xl flex items-start space-x-6">
+                <div class="flex-shrink-0 w-20 h-20 rounded-full border-2 border-orange-500 flex items-center justify-center patch-icon">
+                    <i class="fa-solid fa-binoculars text-3xl text-orange-500"></i>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-orange-500 mb-2">Группа Поиск</h3>
+                    <p class="text-gray-300 text-base leading-relaxed">
+                        Небольшое объединение сталкеров-профессионалов. Специализируются на поиске пропавших людей, секретных документов и редких артефактов. Сохраняют нейтралитет со многими фракциями.
+                    </p>
+                </div>
+            </div>
+
+            <div class="faction-card smoke-text p-6 rounded-xl flex items-start space-x-6">
+                <div class="flex-shrink-0 w-20 h-20 rounded-full border-2 border-teal-400 flex items-center justify-center patch-icon">
+                    <i class="fa-solid fa-sun text-3xl text-teal-400"></i>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-teal-400 mb-2">Рассвет</h3>
+                    <p class="text-gray-300 text-base leading-relaxed">
+                        Скрытная группировка, ставящая своей целью поддержание баланса в Зоне. Собирают уникальные технологии и защищают слабых сталкеров, часто используя нестандартное самодельное оружие.
+                    </p>
+                </div>
+            </div>
+
+            <div class="faction-card smoke-text p-6 rounded-xl flex items-start space-x-6">
+                <div class="flex-shrink-0 w-20 h-20 rounded-full border-2 border-blue-500 flex items-center justify-center patch-icon">
+                    <i class="fa-solid fa-building-shield text-3xl text-blue-500"></i>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-blue-500 mb-2">Varta</h3>
+                    <p class="text-gray-300 text-base leading-relaxed">
+                        Официальная полицейская структура Зоны, финансируемая извне. Их задача — контроль нелегального потока артефактов, наведение порядка железной рукой и устранение криминальных элементов.
+                    </p>
+                </div>
+            </div>
+
+            <div class="faction-card smoke-text p-6 rounded-xl flex items-start space-x-6">
+                <div class="flex-shrink-0 w-20 h-20 rounded-full border-2 border-yellow-300 flex items-center justify-center patch-icon">
+                    <i class="fa-solid fa-flask text-3xl text-yellow-300"></i>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-yellow-300 mb-2">Учёные</h3>
+                    <p class="text-gray-300 text-base leading-relaxed">
+                        Научные экспедиции, работающие в мобильных лабораториях-бункерах. Сами в бой не вступают, щедро оплачивая услуги наёмников и сталкеров за добычу образцов и охрану.
+                    </p>
+                </div>
+            </div>
+
+            <div class="faction-card smoke-text p-6 rounded-xl flex items-start space-x-6">
+                <div class="flex-shrink-0 w-20 h-20 rounded-full border-2 border-red-900 flex items-center justify-center patch-icon">
+                    <i class="fa-solid fa-skull text-3xl text-red-800"></i>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-red-800 mb-2">Грех</h3>
+                    <p class="text-gray-300 text-base leading-relaxed">
+                        Зловещая секта религиозных фанатиков. Многие из них подверглись мутациям. Они верят в божественную сущность Зоны и жестоко приносят в жертву тех, кого считают "неверными".
+                    </p>
+                </div>
+            </div>
+
+            <div class="faction-card smoke-text p-6 rounded-xl flex items-start space-x-6">
+                <div class="flex-shrink-0 w-20 h-20 rounded-full border-2 border-blue-800 flex items-center justify-center patch-icon">
+                    <i class="fa-solid fa-crosshairs text-3xl text-blue-700"></i>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-blue-700 mb-2">Наёмники</h3>
+                    <p class="text-gray-300 text-base leading-relaxed">
+                        Профессиональные солдаты удачи, экипированные по последнему слову техники. Выполняют секретные и грязные контракты от неизвестных заказчиков с Большой Земли. Свидетелей не оставляют.
+                    </p>
+                </div>
+            </div>
+
+            <div class="faction-card smoke-text p-6 rounded-xl flex items-start space-x-6">
+                <div class="flex-shrink-0 w-20 h-20 rounded-full border-2 border-slate-500 flex items-center justify-center patch-icon">
+                    <i class="fa-solid fa-globe text-3xl text-slate-400"></i>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-slate-400 mb-2">МСОП</h3>
+                    <p class="text-gray-300 text-base leading-relaxed">
+                        Международная исследовательская группа ООН. Скрытный контингент иностранных специалистов, тайно направленных в Зону для сбора критически важных данных в обход официальных властей.
+                    </p>
+                </div>
+            </div>
+
+            <div class="faction-card smoke-text p-6 rounded-xl flex items-start space-x-6">
+                <div class="flex-shrink-0 w-20 h-20 rounded-full border-2 border-gray-600 flex items-center justify-center patch-icon">
+                    <i class="fa-solid fa-user-shield text-3xl text-gray-400"></i>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-400 mb-2">Корпус Дёгтя</h3>
+                    <p class="text-gray-300 text-base leading-relaxed">
+                        Суровая, закаленная боями организация. По слухам, это автономная военизированная структура, использующая жесткие, но эффективные методы для выживания и достижения неизвестных широкой публике целей.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); 
+                }
+            });
+        }, {
+            threshold: 0.1, 
+            rootMargin: "0px 0px -50px 0px"
+        });
+
+        document.querySelectorAll('.smoke-text').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
